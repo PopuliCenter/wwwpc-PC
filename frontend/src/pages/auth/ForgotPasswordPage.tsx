@@ -177,7 +177,7 @@ export function ForgotPasswordPage() {
         </form>
       )}
 
-      <p className="mt-6 text-sm">
+      <p className="mt-6 text-sm native:text-center">
         <Link to="/login" className={authLinkCls}>
           Kembali ke halaman masuk
         </Link>

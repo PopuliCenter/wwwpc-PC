@@ -118,7 +118,7 @@ export function LoginPage() {
         </>
       )}
 
-      <p className="mt-6 text-sm text-gray-600">
+      <p className="mt-6 text-sm text-gray-600 native:text-center">
         Belum punya akun?{' '}
         <Link to="/register" className={authLinkCls}>
           Daftar

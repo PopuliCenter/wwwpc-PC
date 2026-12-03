@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Awalan `native:` hanya berlaku di app Capacitor (kelas `native` di <html>, dipasang
+   main.tsx). Pakai untuk tata letak yang harus berbeda dari web, mis. native:text-center. */
+@custom-variant native (&:where(html.native *));
+
 /* ---------------------------------------------------------------------
  * Font self-host (wajib jalan offline & di APK Capacitor). Berkas woff2 +
  * lisensi OFL ada di src/assets/fonts/; Vite mengemasnya ke dist/assets dan

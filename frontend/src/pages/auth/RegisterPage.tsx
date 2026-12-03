@@ -565,7 +565,7 @@ export function RegisterPage() {
         </>
       )}
 
-      <p className="mt-6 text-sm text-gray-600">
+      <p className="mt-6 text-sm text-gray-600 native:text-center">
         Sudah punya akun?{' '}
         <Link to="/login" className={authLinkCls}>
           Masuk

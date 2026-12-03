@@ -1,5 +1,6 @@
 import { Outlet, Navigate, Link } from 'react-router-dom';
 import { Suspense } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useAuthStore } from '@/stores/auth.store';
 import { isEmbedMode } from '@/utils/embed';
 import { Logo } from '@/components/common/Logo';
@@ -88,9 +89,10 @@ export function AuthLayout() {
       <div className="flex flex-col bg-panel">
         <div className="flex flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-[400px] lg:mx-0">
-            {/* Identitas di bawah lg saja; desktop sudah punya panel sampul. */}
-            <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-              <Logo size={40} />
+            {/* Identitas di bawah lg saja; desktop sudah punya panel sampul.
+                Web: sebaris rata kiri. App native: logo besar di tengah. */}
+            <div className="mb-8 flex items-center gap-2.5 native:flex-col lg:hidden">
+              <Logo size={Capacitor.isNativePlatform() ? 80 : 40} />
               <span className="text-sm font-semibold text-gray-900">Populi Center</span>
             </div>
             <Suspense fallback={<PageLoader />}>
@@ -102,7 +104,10 @@ export function AuthLayout() {
             + hak cipta di mobile (desktop sudah ada di panel brand). */}
         <div className="px-4 pb-6 text-xs sm:px-6 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-[400px] lg:mx-0">
-            <nav className="flex flex-wrap items-center gap-x-4" aria-label="Tautan legal">
+            <nav
+              className="flex flex-wrap items-center gap-x-4 native:justify-center"
+              aria-label="Tautan legal"
+            >
               <Link className={legalLinkCls} to="/kebijakan-privasi">
                 Kebijakan Privasi
               </Link>
@@ -113,7 +118,7 @@ export function AuthLayout() {
                 Hapus Akun
               </Link>
             </nav>
-            <p className="mt-1 text-gray-500 lg:hidden">
+            <p className="mt-1 text-gray-500 native:text-center lg:hidden">
               © {new Date().getFullYear()} Populi Center
             </p>
           </div>

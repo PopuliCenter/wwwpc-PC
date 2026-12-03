@@ -13,6 +13,9 @@ import './assets/styles/globals.css';
 // pendengar perubahan sistem dan sinkronisasi native.
 initTheme();
 
+// Penanda app native untuk varian CSS `native:` (globals.css); di web tidak dipasang.
+if (Capacitor.isNativePlatform()) document.documentElement.classList.add('native');
+
 // Monitoring error frontend: tangkap error global & promise tak tertangani,
 // kirim ke backend (dgn platform/device/versi/route/user) utk dipantau admin.
 initErrorMonitoring();

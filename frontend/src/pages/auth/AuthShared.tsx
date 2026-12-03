@@ -19,7 +19,7 @@ export const otpInputCls = `${fieldCls} text-center text-xl! font-semibold tabul
 
 export function AuthHeader({ title, subtitle }: { title: string; subtitle?: ReactNode }) {
   return (
-    <div className="mb-6">
+    <div className="mb-6 native:text-center">
       <h1 className="text-3xl">{title}</h1>
       {subtitle && <p className="mt-1.5 text-sm text-gray-600">{subtitle}</p>}
     </div>
