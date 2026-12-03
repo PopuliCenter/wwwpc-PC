@@ -1,5 +1,6 @@
 import { useState, useCallback, type FormEvent } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { Button } from '@/components/common/Button';
 import { Input } from '@/components/common/Input';
 import { GoogleSignInButton } from '@/components/common/GoogleSignInButton';
@@ -72,7 +73,15 @@ export function LoginPage() {
 
   return (
     <div>
-      <AuthHeader title="Masuk" subtitle="Gunakan akun Riset Populi Center Anda." />
+      {/* Di app, logo tampil tanpa nama, jadi judulnya memakai nama aplikasi. */}
+      {Capacitor.isNativePlatform() ? (
+        <AuthHeader
+          title="Riset Populi Center"
+          subtitle="Masuk untuk mengisi survei dan menukar poin."
+        />
+      ) : (
+        <AuthHeader title="Masuk" subtitle="Gunakan akun Riset Populi Center Anda." />
+      )}
       <AuthError message={error} />
 
       <form onSubmit={handleSubmit} className="space-y-4">

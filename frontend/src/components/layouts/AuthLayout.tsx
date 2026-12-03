@@ -90,10 +90,13 @@ export function AuthLayout() {
         <div className="flex flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-[400px] lg:mx-0">
             {/* Identitas di bawah lg saja; desktop sudah punya panel sampul.
-                Web: sebaris rata kiri. App native: logo besar di tengah. */}
-            <div className="mb-8 flex items-center gap-2.5 native:flex-col lg:hidden">
+                Web: sebaris rata kiri. App native: logo besar di tengah tanpa nama,
+                karena judul halaman Masuk di app sudah nama aplikasinya. */}
+            <div className="mb-8 flex items-center gap-2.5 native:mb-4 native:justify-center lg:hidden">
               <Logo size={Capacitor.isNativePlatform() ? 80 : 40} />
-              <span className="text-sm font-semibold text-gray-900">Populi Center</span>
+              <span className="text-sm font-semibold text-gray-900 native:hidden">
+                Populi Center
+              </span>
             </div>
             <Suspense fallback={<PageLoader />}>
               <Outlet />
@@ -118,7 +121,7 @@ export function AuthLayout() {
                 Hapus Akun
               </Link>
             </nav>
-            <p className="mt-1 text-gray-500 native:text-center lg:hidden">
+            <p className="mt-1 text-gray-500 native:hidden lg:hidden">
               © {new Date().getFullYear()} Populi Center
             </p>
           </div>
